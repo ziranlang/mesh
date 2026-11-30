@@ -4,15 +4,15 @@ module_roots = ["src/server", "src/accounts", "src/apps", "src/chat", "src/http"
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "c450e3a3f2bd75ef3c9080db71896dfe285f6f98"
+ref = "52aa406339da1e6d3c064d785f266dc87bdfd57d"
 
 [dependencies.shovey]
-git = "https://github.com/waozixyz/shovey.git"
-ref = "master"
+git = "https://git.waozi.xyz/waozi/shovey.git"
+ref = "21e2305b2a630300cce39fb02a493b9e6fd28f73"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
-ref = "cd4a75b3383e49dd5eb10a18b2181fe74b161880"
+ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
 
 [dependencies.sqlite]
 git = "https://git.waozi.xyz/ziranlang/sqlite.git"

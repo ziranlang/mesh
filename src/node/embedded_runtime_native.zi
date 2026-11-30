@@ -189,17 +189,22 @@
         if method == null || target == null || output == null || capacity < 1 || capacity > CapacityLimit ||
             BoundedLength(method, 256) >= 256 || BoundedLength(target, TargetLimit + 1) > TargetLimit ||
             (body != null && BoundedLength(body, BodyLimit + 1) > BodyLimit) { return 0 }
-        route := strings.TextFromCString(target)
-        length := ValidateTarget(route)
-        givenMethod := strings.TextFromCString(method)
-        if length < 1 || !ValidateMethod(givenMethod) || !Lock() { return 0 }
-        defer mutex.Unlock(*registry)
-        node := Lookup(handle)
-        if node == null { return 0 }
-        verb := ifx givenMethod == "" then "GET" else givenMethod
-        data := ifx body == null then "" else strings.TextFromCString(body)
         response: transport.Response
-        if !server.RequestEmbedded(node.host, verb, route[:length], data, BodyLimit, *response) { return 0 }
+        locked := false
+        defer { if locked { mutex.Unlock(*registry) } }
+        // The caller may reuse the request buffer for the reply.
+        {
+            route := strings.TextFromCString(target)
+            length := ValidateTarget(route)
+            givenMethod := strings.TextFromCString(method)
+            if length < 1 || !ValidateMethod(givenMethod) || !Lock() { return 0 }
+            locked = true
+            node := Lookup(handle)
+            if node == null { return 0 }
+            verb := ifx givenMethod == "" then "GET" else givenMethod
+            data := ifx body == null then "" else strings.TextFromCString(body)
+            if !server.RequestEmbedded(node.host, verb, route[:length], data, BodyLimit, *response) { return 0 }
+        }
         return Reply(*response, output, capacity)
     }
 }

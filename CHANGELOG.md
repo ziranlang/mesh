@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Resolve the Shovey evidence rules from the immutable Gitea dependency using
+  Ziran `52aa4063`. Share the same Crypto revision with Shovey and its
+  dependencies.
+
 - Support encrypted account key exports and client-signed account deletion, with compatibility for existing plaintext exports.
 
 - Allow signed sync requests from Jungle at dejungle.si and jungle.waozi.xyz.
